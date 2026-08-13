@@ -1,0 +1,498 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #f8fafc;
+  background: #020617;
+  --surface: rgba(15, 23, 42, 0.9);
+  --surface-strong: rgba(15, 23, 42, 0.98);
+  --border: rgba(148, 163, 184, 0.16);
+  --muted: #94a3b8;
+  --accent: #818cf8;
+  --accent-strong: #7c3aed;
+  --success: #34d399;
+  --danger: #fb7185;
+}
+
+html,
+body {
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.2), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(52, 211, 153, 0.18), transparent 28%),
+    linear-gradient(180deg, #020617 0%, #0f172a 100%);
+  padding: 24px;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.topbar h1 {
+  font-size: clamp(2rem, 2.8vw, 3.4rem);
+  line-height: 1.05;
+  max-width: 720px;
+}
+
+.icon-button {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.icon-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(99, 102, 241, 0.5);
+}
+
+.summary-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 32px;
+}
+
+.stat-card,
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 28px;
+  backdrop-filter: blur(22px);
+  box-shadow: 0 22px 80px rgba(0, 0, 0, 0.18);
+}
+
+.stat-card__heading,
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat-icon {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(99, 102, 241, 0.15);
+  font-size: 1.1rem;
+}
+
+.stat-value {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.stat-meta {
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.main-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.panel--form {
+  grid-column: 1 / -1;
+}
+
+.panel--chart {
+  height: 400px;
+}
+
+.panel--chart canvas {
+  width: 100% !important;
+  height: 320px !important;
+}
+
+.panel--wide {
+  grid-column: 1 / -1;
+}
+
+.panel--history {
+  grid-column: 1 / -1;
+}
+
+.expense-form {
+  display: grid;
+  gap: 18px;
+}
+
+.expense-form label {
+  display: grid;
+  gap: 10px;
+  color: #e2e8f0;
+}
+
+.expense-form input,
+.expense-form select {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+}
+
+.expense-form input:focus,
+.expense-form select:focus {
+  outline: none;
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.primary-button {
+  width: max-content;
+  padding: 16px 24px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 40px rgba(99, 102, 241, 0.22);
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.history-list {
+  display: grid;
+  gap: 16px;
+}
+
+.expense-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  /* Enter animation */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.expense-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.item-details {
+  display: grid;
+  gap: 6px;
+}
+
+.item-details h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.item-details p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.badge--Groceries {
+  background: #134e4a;
+}
+
+.badge--Transport {
+  background: #1e40af;
+}
+
+.badge--Education {
+  background: #7c3aed;
+}
+
+.badge--Bills {
+  background: #0f766e;
+}
+
+.badge--Entertainment {
+  background: #c2410c;
+}
+
+.badge--Health {
+  background: #047857;
+}
+
+.badge--Others {
+  background: #334155;
+}
+
+body.dark-mode {
+  color-scheme: light;
+  color: #0f172a;
+  background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.12), transparent 24%),
+    linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+body.dark-mode .stat-card,
+body.dark-mode .panel {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+body.dark-mode .eyebrow,
+body.dark-mode .stat-meta,
+body.dark-mode .item-meta span,
+body.dark-mode .expense-form label,
+body.dark-mode .legend,
+body.dark-mode .chartjs-render-monitor {
+  color: #334155;
+}
+
+body.dark-mode .expense-form input,
+body.dark-mode .expense-form select {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+body.dark-mode .expense-item {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+body.dark-mode .delete-btn {
+  background: rgba(251, 113, 133, 0.16);
+}
+
+body.dark-mode .primary-button {
+  color: #ffffff;
+}
+
+.expense-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.delete-btn {
+  cursor: pointer;
+  border: none;
+  background: rgba(251, 113, 133, 0.12);
+  color: #fb7185;
+  border-radius: 14px;
+  padding: 10px 14px;
+  transition: background 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: rgba(251, 113, 133, 0.22);
+}
+
+.export-button {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(99, 102, 241, 0.12);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.export-button:hover {
+  background: rgba(99, 102, 241, 0.22);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 980px) {
+  .summary-grid,
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel--form,
+  .panel--history {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .icon-button {
+    width: 100%;
+  }
+}
+
+.chart-container {
+  position: relative;
+  height: 350px;
+  width: 100%;
+}
+
+/* ── Stat card click targets ──────────────────────────────────────────────────
+   Cards are clickable. Dropdowns inside them must still receive pointer events.
+   Everything else passes the click up to the card via pointer-events: none.    */
+.stat-card--clickable {
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card--clickable:hover {
+  transform: translateY(-2px);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.stat-card--clickable.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2), 0 22px 80px rgba(0, 0, 0, 0.18);
+}
+
+/* Block pointer events on all children except interactive controls */
+.stat-card--clickable *:not(.card-dropdown):not(.card-dropdown option):not(.stat-icon-btn) {
+  pointer-events: none;
+}
+
+.stat-icon-btn,
+.card-dropdown {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+body.dark-mode .stat-card--clickable.active {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+}
+
+body.dark-mode .export-button {
+  color: var(--accent-strong);
+  border-color: rgba(124, 58, 237, 0.2);
+}
+
+/* Style for card inline dropdown selectors */
+.card-dropdown {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #f8fafc;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  outline: none;
+}
+
+body.dark-mode .card-dropdown {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}
+
+/* Stat icon button layout */
+.stat-icon-btn {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(99, 102, 241, 0.15);
+  font-size: 1.1rem;
+  border: none;
+  color: inherit;
+}
+
+/* Fix text visibility in light mode (dark-mode class = light theme) */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode .stat-value,
+body.dark-mode .expense-value,
+body.dark-mode .item-details h3 {
+  color: #0f172a !important;
+}

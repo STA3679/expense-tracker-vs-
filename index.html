@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Smart Expense Tracker</p>
+        <h1>Spend smarter, save better.</h1>
+      </div>
+      <button id="themeToggle" class="icon-button" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <section class="summary-grid">
+      <article class="stat-card stat-card--clickable active" id="btnFilterAll">
+        <div class="stat-card__heading">
+          <span>Total Spent</span>
+          <button class="stat-icon-btn" aria-label="Show all expenses">💰</button>
+        </div>
+        <p class="stat-value" id="totalExpense">₹0</p>
+        <p class="stat-meta">Total expenses recorded so far</p>
+      </article>
+
+      <article class="stat-card stat-card--clickable" id="btnFilterMonth">
+        <div class="stat-card__heading">
+          <span>Filter Month</span>
+          <select id="filterMonthSelect" class="card-dropdown">
+            <option value="0">January</option>
+            <option value="1">February</option>
+            <option value="2">March</option>
+            <option value="3">April</option>
+            <option value="4">May</option>
+            <option value="5">June</option>
+            <option value="6">July</option>
+            <option value="7">August</option>
+            <option value="8">September</option>
+            <option value="9">October</option>
+            <option value="10">November</option>
+            <option value="11">December</option>
+          </select>
+        </div>
+        <p class="stat-value" id="monthlyExpense">₹0</p>
+        <p class="stat-meta">Spent in selected month</p>
+      </article>
+
+      <article class="stat-card stat-card--clickable" id="btnFilterYear">
+        <div class="stat-card__heading">
+          <span>Filter Year</span>
+          <select id="filterYearSelect" class="card-dropdown">
+            <!-- Options generated dynamically by script.js -->
+          </select>
+        </div>
+        <p class="stat-value" id="yearlyExpense">₹0</p>
+        <p class="stat-meta">Spent in selected year</p>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <div class="panel panel--form">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Add Expense</p>
+            <h2>Record a new transaction</h2>
+          </div>
+        </div>
+        <form id="expenseForm" class="expense-form">
+          <label>
+            <span>Expense name</span>
+            <input type="text" id="title" placeholder="Groceries, taxi, etc." required />
+          </label>
+          <label>
+            <span>Amount</span>
+            <input type="number" id="amount" placeholder="₹0" min="0.01" step="0.01" required />
+          </label>
+          <label>
+            <span>Category</span>
+            <select id="category">
+              <option>Groceries</option>
+              <option>Transport</option>
+              <option>Education</option>
+              <option>Bills</option>
+              <option>Entertainment</option>
+              <option>Health</option>
+              <option>Others</option>
+            </select>
+          </label>
+          <label>
+            <span>Date</span>
+            <input type="date" id="expenseDate" required />
+          </label>
+          <button type="submit" class="primary-button">Add Expense</button>
+        </form>
+      </div>
+
+      <div class="panel panel--chart panel--wide">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Insight</p>
+            <h2>Category breakdown</h2>
+          </div>
+        </div>
+        <div class="chart-container">
+    <canvas id="expenseChart"></canvas>
+</div>
+      </div>
+
+      <div class="panel panel--history">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">History</p>
+            <h2>Recent expenses</h2>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <a href="bill.html" class="export-button" style="text-decoration: none; display: inline-flex; align-items: center;">View Bill</a>
+            <button id="exportBtn" class="export-button" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div id="expenseList" class="history-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
